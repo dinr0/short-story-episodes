@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&display=swap');
+@import "tailwindcss" source(none);
+@import "tailwindcss-safe-area";
+
+/* Explicit content sources: automatic detection would also scan the
+   recorded narration mp3s and series mp4s under assets/, and byte runs in
+   those binaries get misread as class candidates and corrupt the CSS. */
+@source "../index.html";
+@source "./*.ts";
+@source "./*.tsx";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-reading: Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light dark;
+  /* Storybook-noir: ink, parchment, gilt. Both modes keep the same
+     theatrical register — dark is the full ink treatment, light is a
+     parchment page with ink text and the same gilt accent. */
+  --bg: #efe7d6;
+  --surface: #f8f2e3;
+  --surface-2: #e7dcc4;
+  --text: #221c12;
+  --dim: #7a6c52;
+  --border: #d8cbae;
+  --accent: #a97b1f;
+  --accent-ink: #7c5a12;
+  --reader-bg: #f8f2e3;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12100d;
+    --surface: #1d1a15;
+    --surface-2: #29241c;
+    --text: #f0e7d3;
+    --dim: #a2937a;
+    --border: #3a332a;
+    --accent: #d9a441;
+    --accent-ink: #e9bc63;
+    --reader-bg: #171410;
+  }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
