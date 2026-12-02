@@ -47,3 +47,9 @@ services:
         sync: false
       - key: SESSION_SECRET
         generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: REVENUECAT_WEBHOOK_SECRET
+        sync: false
+      - key: APP_PUBLIC_URL
+        sync: false
