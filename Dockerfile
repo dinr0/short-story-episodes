@@ -14,4 +14,6 @@ ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000
 
-CMD ["node", "dist/server/index.js"]
+# SnapDeploy runs this CMD on every container start (incl. every wake from sleep),
+# so migrate+seed must be in the chain — both are idempotent (seed re-run is a no-op).
+CMD ["sh", "-c", "node dist/server/migrate.js && node dist/server/seed.js && node dist/server/index.js"]
