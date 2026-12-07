@@ -904,14 +904,12 @@ function ListenPanel(props: {
     setDuration(0);
   }, [props.episode.id, props.voice]);
 
-  const syncVideo = (play: boolean) => {
+  const syncVideo = (_play: boolean) => {
     const video = videoRef.current;
     if (!video) return;
-    if (play) {
-      void video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
+    // The animated scene keeps playing even for text-only episodes and
+    // while narration is paused.
+    void video.play().catch(() => {});
   };
 
   const toggle = () => {
@@ -934,6 +932,7 @@ function ListenPanel(props: {
           ref={videoRef}
           src={props.series.video}
           poster={props.series.cover}
+          autoPlay
           muted
           loop
           playsInline
@@ -941,7 +940,11 @@ function ListenPanel(props: {
           className="aspect-video w-full object-cover"
         />
         <p className="absolute bottom-2 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-[#f0e7d3]">
-          {playing ? "Now telling the story" : "The scene plays as the story is told"}
+          {playing
+            ? "Now telling the story"
+            : src
+              ? "The scene plays as the story is told"
+              : "Animated scene"}
         </p>
       </div>
 
